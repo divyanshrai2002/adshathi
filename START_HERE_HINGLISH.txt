@@ -1,0 +1,58 @@
+AD SHATHI — NODE.JS + NEXT.JS LOCAL START
+========================================
+
+IMPORTANT: Is project ko purane Java project ke adshathi database ke saath mat chalana.
+Naya PostgreSQL database banao: adshathi_node (Owner: adshathi_app).
+
+1) Backend folder (backend_adShathi) VS Code mein open karo.
+
+2) Backend folder ki .env.example file ko copy karke .env naam do.
+   .env mein DATABASE_URL ke andar apna PostgreSQL adshathi_app password set karo.
+   JWT_SECRET ke liye PowerShell mein ye command run karke random value generate karo:
+
+   node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
+
+   Output ko .env ke JWT_SECRET mein paste karo.
+   ADMIN_EMAIL aur ADMIN_PASSWORD ko apne admin credentials se replace karo.
+   Password/secret kisi ko share mat karo.
+
+3) Backend folder ke terminal mein:
+
+   npm.cmd install
+
+4) Database tables create karo (backend folder se):
+
+   npm.cmd run db:migrate
+
+5) First Master Admin banao (backend folder se):
+
+   npm.cmd run admin:create
+
+6) Backend start karo:
+
+   npm.cmd run dev
+
+   Frontend alag terminal mein `AD_SHATHI_NODE_NEXTJS` folder se `npm.cmd run dev` chala kar start karo. Dono folders mein alag se `npm.cmd install` chalao.
+
+7) Browser:
+
+   http://localhost:3000 (frontend)
+
+API health:
+
+   http://localhost:4000/api/v1/health
+
+Useful pages:
+   /register  /login  /dashboard  /campaigns  /deals  /wallet  /agency  /support  /admin
+
+PowerShell mein npm.ps1 block ho toh npm ke badle hamesha npm.cmd use karo.
+Terminal open rakho. Ctrl+C se dev servers stop honge.
+
+PAYMENT WARNING:
+PAYMENT_MODE=mock sirf local demo ledger entries banata hai. Real UPI/card/bank charge,
+creator payout, agency settlement ya escrow nahi hota. Production se pehle approved
+marketplace payment provider aur legal/compliance approvals zaroori hain.
+
+STATUS:
+Ye connected MVP foundation hai, 35-part master brief ka fully production complete product nahi.
+REQUIREMENTS_MATRIX.md mein implemented, partial, external aur not-implemented items listed hain.

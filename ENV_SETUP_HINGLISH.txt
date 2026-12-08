@@ -1,0 +1,48 @@
+AD SHATHI NODE/NEXT.JS — LOCAL .ENV SETUP (HINGLISH)
+
+Ye script backend project folder mein .env file automatically banata hai.
+Ismein URL-safe random PostgreSQL password, JWT secret aur Master Admin password generate honge.
+Koi secret ChatGPT ko bhejne ki zaroorat nahi.
+
+1) backend_adShathi folder VS Code mein open karein.
+
+2) VS Code Terminal > New Terminal kholein.
+
+3) Agar PowerShell script policy block kare, sirf current terminal session ke liye ye run karein:
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+4) Setup script run karein:
+   .\SETUP_LOCAL_ENV.ps1
+
+5) Script terminal mein DATABASE PASSWORD aur MASTER ADMIN PASSWORD dikhayega.
+   Dono ko apne password manager mein save karein. Inhe kisi chat mein share na karein.
+
+6) pgAdmin 4 mein:
+   Servers > PostgreSQL 17 > Login/Group Roles > adshathi_app > Right-click > Properties > Definition
+   Password aur Confirm Password mein script ka DATABASE PASSWORD paste karein.
+   Account expires blank rakhein. Save karein.
+
+7) pgAdmin mein naya database banayein (Java project ke adshathi database ko reuse na karein):
+   Database name: adshathi_node
+   Owner: adshathi_app
+
+8) Backend folder terminal mein run karein:
+   npm.cmd run db:migrate
+
+9) Master Admin create karein:
+   npm.cmd run admin:create
+
+10) Backend start karein:
+    npm.cmd run dev
+
+Frontend ko alag terminal mein `AD_SHATHI_NODE_NEXTJS` folder se start karein:
+   npm.cmd run dev
+
+URLs:
+   Website: http://localhost:3000
+   API health: http://localhost:4000/api/v1/health
+
+IMPORTANT:
+- .env file private hai. Isse share ya Git mein commit na karein.
+- PAYMENT_MODE=mock ka matlab demo-only ledger flow hai; koi real paisa collect/transfer nahi hota.
+- Script ko dobara run karne par fresh credentials generate honge. Admin create karne ke baad bina soch-samajh dobara run na karein.
